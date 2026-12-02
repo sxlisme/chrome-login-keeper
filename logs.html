@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>访问日志 - 登录状态保活</title>
+    <link rel="stylesheet" href="logs.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">SESSION KEEPER</p>
+        <h1>访问日志</h1>
+        <p id="logCount" class="count">0 条记录</p>
+      </div>
+      <button id="clearButton" class="clear-button" type="button">清空日志</button>
+    </header>
+
+    <main>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>打开时间</th>
+              <th>关闭时间</th>
+              <th>来源</th>
+              <th>结果</th>
+              <th>网页地址</th>
+            </tr>
+          </thead>
+          <tbody id="logRows"></tbody>
+        </table>
+        <div id="emptyState" class="empty-state">暂无访问记录</div>
+      </div>
+    </main>
+
+    <script src="logs.js"></script>
+  </body>
+</html>

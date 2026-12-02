@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>登录状态保活</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">SESSION KEEPER</p>
+          <h1>登录状态保活</h1>
+        </div>
+        <label class="switch" title="启用或暂停定时任务">
+          <input id="enabled" type="checkbox" />
+          <span class="switch-track" aria-hidden="true"></span>
+          <span class="switch-label">启用</span>
+        </label>
+      </header>
+
+      <section class="status-line" aria-live="polite">
+        <span id="statusDot" class="status-dot"></span>
+        <div>
+          <strong id="statusTitle">定时任务已暂停</strong>
+          <div class="status-times">
+            <span id="nextRunText">下次执行：未安排</span>
+            <span id="countdownText" class="countdown">剩余：--</span>
+            <span id="lastRunText">上次执行：尚未执行</span>
+          </div>
+        </div>
+      </section>
+
+      <form id="settingsForm">
+        <div class="field-group">
+          <label for="urls">需要保持登录的网址</label>
+          <textarea id="urls" name="urls" rows="3" placeholder="https://example.com/account&#10;https://example.org/dashboard" required></textarea>
+          <p class="hint">每行一个网址，任务到点后全部在后台打开。</p>
+        </div>
+
+        <fieldset>
+          <legend>执行频率</legend>
+          <div class="segmented" role="group" aria-label="执行频率">
+            <input id="typeDaily" type="radio" name="scheduleType" value="daily" checked />
+            <label for="typeDaily">每天</label>
+            <input id="typeInterval" type="radio" name="scheduleType" value="interval" />
+            <label for="typeInterval">按间隔</label>
+          </div>
+
+          <div id="dailyFields" class="schedule-fields">
+            <label for="dailyTime">每天执行时间</label>
+            <input id="dailyTime" type="time" value="09:00" />
+          </div>
+
+          <div id="intervalFields" class="schedule-fields two-column" hidden>
+            <div>
+              <label for="intervalValue">每隔</label>
+              <input id="intervalValue" type="number" min="1" max="720" value="30" />
+            </div>
+            <div>
+              <label for="intervalUnit">单位</label>
+              <select id="intervalUnit">
+                <option value="minutes">分钟</option>
+                <option value="hours">小时</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="random-config">
+            <div>
+              <strong>随机延迟</strong>
+              <span>分钟，0–0 表示关闭</span>
+            </div>
+            <div class="range-inputs">
+              <input id="randomMinMinutes" type="number" min="0" max="120" value="1" aria-label="随机延迟最小分钟数" />
+              <span>至</span>
+              <input id="randomMaxMinutes" type="number" min="0" max="120" value="10" aria-label="随机延迟最大分钟数" />
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="field-group close-row">
+          <div>
+            <label for="closeAfterSeconds">页面停留时间</label>
+            <p class="hint">到时自动关闭该标签页。</p>
+          </div>
+          <div class="input-with-unit">
+            <input id="closeAfterSeconds" type="number" min="5" max="300" value="20" />
+            <span>秒</span>
+          </div>
+        </div>
+
+        <p id="message" class="message" role="alert"></p>
+
+        <div class="actions">
+          <button id="logsButton" class="button secondary" type="button">查看日志</button>
+          <button id="testButton" class="button secondary" type="button">立即测试</button>
+          <button id="saveButton" class="button primary" type="submit">保存设置</button>
+        </div>
+      </form>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

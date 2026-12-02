@@ -1,0 +1,162 @@
+:root {
+  color-scheme: light;
+  font-family: "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  color: #172126;
+  background: #f4f6f5;
+  letter-spacing: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 720px;
+  margin: 0;
+  background: #f4f6f5;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px clamp(24px, 5vw, 72px);
+  border-bottom: 1px solid #d8dfdd;
+  background: #fff;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: #66747a;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.count {
+  margin: 6px 0 0;
+  color: #6b797f;
+  font-size: 13px;
+}
+
+.clear-button {
+  height: 38px;
+  border: 1px solid #d4aaa3;
+  border-radius: 6px;
+  padding: 0 16px;
+  color: #9b352d;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.clear-button:hover {
+  background: #fdeceb;
+}
+
+main {
+  padding: 28px clamp(24px, 5vw, 72px) 48px;
+}
+
+.table-wrap {
+  overflow: hidden;
+  border: 1px solid #d8dfdd;
+  border-radius: 7px;
+  background: #fff;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+th,
+td {
+  padding: 13px 15px;
+  border-bottom: 1px solid #e5e9e8;
+  text-align: left;
+  vertical-align: top;
+  font-size: 13px;
+}
+
+th {
+  color: #59676d;
+  background: #eef2f1;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+th:nth-child(1),
+th:nth-child(2) {
+  width: 172px;
+}
+
+th:nth-child(3) {
+  width: 82px;
+}
+
+th:nth-child(4) {
+  width: 102px;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:hover {
+  background: #fafbfb;
+}
+
+.time {
+  color: #435157;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.url-link {
+  display: block;
+  overflow: hidden;
+  color: #08705f;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badge {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 3px 6px;
+  color: #526168;
+  background: #edf1f0;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.badge.pending {
+  color: #8b541e;
+  background: #fff1df;
+}
+
+.badge.error {
+  color: #963b33;
+  background: #fdeceb;
+}
+
+.empty-state {
+  padding: 72px 24px;
+  color: #77858b;
+  text-align: center;
+  font-size: 14px;
+}
+
+.empty-state[hidden] {
+  display: none;
+}

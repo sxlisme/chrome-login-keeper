@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "登录状态保活",
+  "version": "1.2.1",
+  "description": "定时在后台打开指定页面，短暂停留后自动关闭，帮助保持网站登录会话活跃。",
+  "permissions": [
+    "alarms",
+    "storage",
+    "tabs"
+  ],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "登录状态保活",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    },
+    "default_popup": "popup.html"
+  }
+}
